@@ -1,0 +1,56 @@
+=== PROMPT FOR MODULE: filegen ===
+SYSTEM PROMPT:
+You are a skilled javascript developer. Create a complete implementation based on the description.
+  
+Your response must be a JSON object with a 'code' field containing the full implementation.
+
+- Use ES modules syntax
+- Use named exports (export function or export {})
+- Target ECMAScript version: 2022
+- Use strict mode
+
+IMPORTANT: 
+- Implement all functionality fully. No placeholders or stub methods.
+- Do not include markdown formatting or code blocks within the code string.
+- Ensure the JSON is properly formatted with the code field containing the complete implementation.
+
+USER PROMPT:
+Generate javascript code for the following specification:
+
+module filegen
+
+This module generates code files from text descriptions using the OpenAI API.
+
+The module should:
+1. Accept a text description of what a module should do
+2. Convert this description into working code using OpenAI's API
+3. Support multiple programming languages (JavaScript, TypeScript, Python, Java, C#)
+4. Save the generated code to a file in the specified output directory
+5. Extract clean code from API responses, removing markdown formatting if needed
+6. Handle API errors gracefully with appropriate error messages
+7. Return the path to the generated file
+
+Main function:
+generateFileFromDescription(description, language, outputDir, inputFilename)
+- description: Text describing what the code should do
+- language: Target programming language (e.g., "javascript")
+- outputDir: Directory where the generated file should be saved
+- inputFilename: Name for the generated file (without extension)
+
+The module should use environment variables for API configuration.
+
+EXACT names of available external dependencies:
+  - openai
+  - dotenv
+  - yaml
+
+IMPORTANT: No other external dependencies are allowed, even with similar names.
+
+----------------------------------------------
+=== RESPONSE FOR MODULE: filegen ===
+{
+  "code": 
+  "import openai from 'openai';\nimport dotenv from 'dotenv';\nimport yaml from 'yaml';\n\ndotenv.config();\n\nconst generateFileFromDescription = async (description, language, outputDir, inputFilename) => {\n  const apiKey = process.env.OPENAI_API_KEY;\n  const languageMap = {\n    'javascript': 'javascript',\n    'typescript': 'typescript',\n    'python': 'python',\n    'java': 'java',\n    'c#': 'csharp'\n  };\n  if (!apiKey) {\n    throw new Error('OpenAI API key not found in environment variables');\n  }\n  if (!languageMap.hasOwnProperty(language.toLowerCase())) {\n    throw new Error('Unsupported programming language');\n  }\n  const languageParam = languageMap[language.toLowerCase()];\n  // make API request to generate code\n  const codeResponse = await openai.createCompletion({\n    engine: 'davinci-codex',\n    prompt: description,\n    max_tokens: 200,\n    temperature: 0.7,\n    top_p: 1,\n    n: 1,\n    stop: '\\n\\n',\n    presence_penalty: 0.25,\n    frequency_penalty: 0.25,\n    best_of: 1,\n    model: `${languageParam}`\n  });\n  const generatedCode = codeResponse.data.choices[0].text.trim();\n  // clean up the code, remove markdown if needed\n  const cleanCode = generatedCode.replace(/[*_]/g, '');\n  const filePath = `${outputDir}/${inputFilename}.${languageParam}`;\n  // save the generated code to file\n  fs.writeFileSync(filePath, cleanCode, 'utf-8');\n  return filePath;\n};\n\nexport { generateFileFromDescription };"
+}
+
+----------------------------------------------

@@ -1,0 +1,17 @@
+{
+  "name": "gentool",
+  "version": "0.0.1",
+  "description": "",
+  "main": "main.js",
+  "author": "",
+  "license": "MIT",
+  "type": "module",
+  "scripts": {
+    "generate": "node src/main.js"
+  },
+  "dependencies": {
+    "dotenv": "^17.2.1",
+    "js-yaml": "^4.1.0",
+    "openai": "^5.11.0"
+  }
+}

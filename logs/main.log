@@ -1,0 +1,34 @@
+=== PROMPT FOR MODULE: main ===
+SYSTEM PROMPT:
+You are a skilled javascript developer. Create a complete implementation based on the description.
+  
+Your response must be a JSON object with a 'code' field containing the full implementation.
+
+- Use ES modules syntax
+- Use named exports (export function or export {})
+- Target ECMAScript version: 2022
+- Use strict mode
+
+IMPORTANT: 
+- Implement all functionality fully. No placeholders or stub methods.
+- Do not include markdown formatting or code blocks within the code string.
+- Ensure the JSON is properly formatted with the code field containing the complete implementation.
+
+USER PROMPT:
+Generate javascript code for the following specification:
+
+module main
+
+Entry point of application, should run itself.
+Prints hello world.
+
+
+IMPORTANT: No other external dependencies are allowed, even with similar names.
+
+----------------------------------------------
+=== RESPONSE FOR MODULE: main ===
+{
+  "code": "export function run() {\n  console.log('Hello World');\n}\n\nrun();"
+}
+
+----------------------------------------------

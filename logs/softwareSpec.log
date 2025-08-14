@@ -1,0 +1,67 @@
+=== PROMPT FOR MODULE: softwareSpec ===
+SYSTEM PROMPT:
+You are a skilled javascript developer. Create a complete implementation based on the description.
+  
+Your response must be a JSON object with a 'code' field containing the full implementation.
+
+- Use ES modules syntax
+- Use named exports (export function or export {})
+- Target ECMAScript version: 2022
+- Use strict mode
+
+IMPORTANT: 
+- Implement all functionality fully. No placeholders or stub methods.
+- Do not include markdown formatting or code blocks within the code string.
+- Ensure the JSON is properly formatted with the code field containing the complete implementation.
+
+USER PROMPT:
+Generate javascript code for the following specification:
+
+Module SoftwareSpecParser
+
+Parses a SoftwareSpec file
+
+The softwarespec is a yaml file defining a softwareproject.
+
+public methods:
+- readSoftwareSpec()
+  Should read the software.softspec YAML file from the project root.
+
+private methods:
+- parseJavascriptConventions()
+
+
+The high level Schema for the softwarespec file should be:
+language: javascript/c#/c++ etc...
+conventions:
+  languageSpecificSetting1: ...
+  languageSpecificSetting2: ...
+dependencies:
+  dependency1
+  dependency2
+
+Where languagesettings should be different depending on the conventions.
+
+For javascript they should be:
+  moduleSystem: esmodules | commonjs
+  exportStyle: named | default
+  targetEcmaVersion: year
+  strictMode: true | false
+
+Use the "yaml" npm packge, not js-yaml.
+
+
+EXACT names of available external dependencies:
+  - openai
+  - dotenv
+  - yaml
+
+IMPORTANT: No other external dependencies are allowed, even with similar names.
+
+----------------------------------------------
+=== RESPONSE FOR MODULE: softwareSpec ===
+{
+  "code": "import * as fs from 'fs/promises';\nimport yaml from 'yaml';\n\nconst SoftwareSpecParser = {\n  async readSoftwareSpec() {\n    try {\n      const fileContent = await fs.readFile('software.softspec', 'utf8');\n      const softwareSpec = yaml.parse(fileContent);\n      this.parseJavascriptConventions(softwareSpec);\n      return softwareSpec;\n    } catch (err) {\n      throw new Error('Error reading software.spec file');\n    }\n  },\n  parseJavascriptConventions(softwareSpec) {\n    if (softwareSpec.language === 'javascript') {\n      if (softwareSpec.conventions.moduleSystem !== 'esmodules' && softwareSpec.conventions.moduleSystem !== 'commonjs') {\n        throw new Error('Invalid moduleSystem setting for JavaScript');\n      }\n      if (softwareSpec.conventions.exportStyle !== 'named' && softwareSpec.conventions.exportStyle !== 'default') {\n        throw new Error('Invalid exportStyle setting for JavaScript');\n      }\n      if (isNaN(softwareSpec.conventions.targetEcmaVersion) || softwareSpec.conventions.targetEcmaVersion < 2015) {\n        throw new Error('Invalid targetEcmaVersion setting for JavaScript');\n      }\n      if (typeof softwareSpec.conventions.strictMode !== 'boolean') {\n        throw new Error('Invalid strictMode setting for JavaScript');\n      }\n    }\n  }\n};\n\nexport { SoftwareSpecParser };"
+}
+
+----------------------------------------------

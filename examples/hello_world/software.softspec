@@ -1,0 +1,6 @@
+language: javascript
+settings:
+  moduleSystem: esmodules
+  exportStyle: named  # Options: named, default
+  targetEcmaVersion: 2022
+  strictMode: true
